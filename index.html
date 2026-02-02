@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Builders Meetup Da Nang - March 7, 2026</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary: #f59e0b;
+            --dark: #1e293b;
+            --gray: #64748b;
+            --light: #f8fafc;
+            --white: #ffffff;
+            --solana: #14f195;
+            --solana-dark: #9945ff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--dark);
+            line-height: 1.6;
+            background: var(--light);
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: var(--white);
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 24px;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            font-weight: 800;
+            margin-bottom: 16px;
+            letter-spacing: -1px;
+        }
+
+        .hero .subtitle {
+            font-size: 24px;
+            opacity: 0.9;
+            margin-bottom: 32px;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 48px;
+            margin-top: 48px;
+        }
+
+        .hero-stat {
+            text-align: center;
+        }
+
+        .hero-stat .number {
+            font-size: 36px;
+            font-weight: 700;
+        }
+
+        .hero-stat .label {
+            font-size: 14px;
+            opacity: 0.8;
+        }
+
+        /* Section Styles */
+        section {
+            padding: 64px 0;
+        }
+
+        .section-title {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: var(--dark);
+        }
+
+        .section-subtitle {
+            font-size: 18px;
+            color: var(--gray);
+            margin-bottom: 40px;
+        }
+
+        /* Event Details */
+        .event-details {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 32px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        .event-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 24px;
+        }
+
+        .event-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .event-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--primary);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .event-item h4 {
+            font-size: 14px;
+            color: var(--gray);
+            font-weight: 500;
+        }
+
+        .event-item p {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .venue-sponsor {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--solana) 0%, var(--solana-dark) 100%);
+            color: var(--dark);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 600;
+            margin-left: 8px;
+        }
+
+        /* Theme Section */
+        .theme-section {
+            background: var(--white);
+        }
+
+        .theme-box {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            border-radius: 16px;
+            padding: 40px;
+            margin-bottom: 32px;
+        }
+
+        .theme-box h3 {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 16px;
+        }
+
+        .theme-box p {
+            font-size: 18px;
+            color: var(--dark);
+            opacity: 0.8;
+        }
+
+        .key-questions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        .question-card {
+            background: var(--light);
+            border-radius: 12px;
+            padding: 24px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .question-card h4 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--dark);
+        }
+
+        .question-card p {
+            font-size: 14px;
+            color: var(--gray);
+        }
+
+        /* Speakers */
+        .speakers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        .speaker-card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 32px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .speaker-badge {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: var(--secondary);
+            color: var(--dark);
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .speaker-avatar {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .speaker-info h3 {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 4px;
+            color: var(--dark);
+        }
+
+        .speaker-info .role {
+            font-size: 14px;
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .speaker-info .bio {
+            font-size: 14px;
+            color: var(--gray);
+            margin-bottom: 16px;
+        }
+
+        .speaker-focus {
+            background: var(--light);
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-size: 13px;
+        }
+
+        .speaker-focus strong {
+            color: var(--dark);
+        }
+
+        /* Agenda */
+        .agenda-timeline {
+            position: relative;
+        }
+
+        .agenda-item {
+            display: flex;
+            gap: 24px;
+            margin-bottom: 24px;
+            position: relative;
+        }
+
+        .agenda-time {
+            width: 100px;
+            flex-shrink: 0;
+            text-align: right;
+            padding-top: 4px;
+        }
+
+        .agenda-time .time {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .agenda-time .duration {
+            font-size: 12px;
+            color: var(--gray);
+        }
+
+        .agenda-content {
+            flex: 1;
+            background: var(--white);
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+            border-left: 4px solid var(--primary);
+        }
+
+        .agenda-content.highlight {
+            border-left-color: var(--secondary);
+            background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+        }
+
+        .agenda-content h4 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--dark);
+        }
+
+        .agenda-content p {
+            font-size: 14px;
+            color: var(--gray);
+        }
+
+        .agenda-content .speaker-tag {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 4px 10px;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 500;
+            margin-top: 12px;
+            margin-right: 4px;
+        }
+
+        /* Audience */
+        .audience-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .audience-card {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 24px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+        }
+
+        .audience-card .icon {
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+            font-size: 24px;
+        }
+
+        .audience-card h4 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--dark);
+        }
+
+        .audience-card p {
+            font-size: 13px;
+            color: var(--gray);
+        }
+
+        /* Sponsorship */
+        .sponsorship-section {
+            background: var(--dark);
+            color: var(--white);
+        }
+
+        .sponsorship-section .section-title {
+            color: var(--white);
+        }
+
+        .sponsorship-section .section-subtitle {
+            color: rgba(255,255,255,0.7);
+        }
+
+        .value-props {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 24px;
+            margin-bottom: 48px;
+        }
+
+        .value-prop {
+            text-align: center;
+            padding: 24px;
+        }
+
+        .value-prop .icon {
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, var(--secondary) 0%, #d97706 100%);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+            font-size: 28px;
+        }
+
+        .value-prop h4 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .value-prop p {
+            font-size: 14px;
+            opacity: 0.7;
+        }
+
+        /* Tiers - Simplified */
+        .tiers-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .tier-card {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 16px;
+            padding: 32px 24px;
+            text-align: center;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .tier-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--secondary);
+        }
+
+        .tier-card.featured {
+            background: linear-gradient(135deg, var(--secondary) 0%, #d97706 100%);
+            border: none;
+        }
+
+        .tier-card.featured h4,
+        .tier-card.featured p,
+        .tier-card.featured ul {
+            color: var(--dark);
+        }
+
+        .tier-card h4 {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .tier-card .price {
+            font-size: 14px;
+            opacity: 0.7;
+            margin-bottom: 24px;
+        }
+
+        .tier-card ul {
+            list-style: none;
+            text-align: left;
+            font-size: 14px;
+        }
+
+        .tier-card ul li {
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tier-card.featured ul li {
+            border-bottom-color: rgba(0,0,0,0.1);
+        }
+
+        .tier-card ul li:last-child {
+            border-bottom: none;
+        }
+
+        .tier-card ul li::before {
+            content: "✓";
+            color: var(--secondary);
+            font-weight: bold;
+        }
+
+        .tier-card.featured ul li::before {
+            color: var(--dark);
+        }
+
+        /* Venue Sponsor Banner */
+        .venue-banner {
+            background: linear-gradient(135deg, var(--solana) 0%, var(--solana-dark) 100%);
+            border-radius: 16px;
+            padding: 32px;
+            margin-top: 48px;
+            text-align: center;
+        }
+
+        .venue-banner h4 {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            opacity: 0.8;
+            margin-bottom: 8px;
+            color: var(--dark);
+        }
+
+        .venue-banner h3 {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .venue-banner p {
+            margin-top: 8px;
+            color: var(--dark);
+            opacity: 0.8;
+        }
+
+        /* CTA */
+        .cta-section {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: var(--white);
+            text-align: center;
+            padding: 80px 0;
+        }
+
+        .cta-section h2 {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .cta-section p {
+            font-size: 18px;
+            opacity: 0.9;
+            margin-bottom: 32px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: var(--white);
+            color: var(--primary);
+            padding: 16px 40px;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .contact-info {
+            margin-top: 32px;
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: rgba(255,255,255,0.6);
+            text-align: center;
+            padding: 32px;
+            font-size: 14px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .hero .subtitle {
+                font-size: 18px;
+            }
+
+            .hero-stats {
+                flex-direction: column;
+                gap: 24px;
+            }
+
+            .tiers-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .agenda-item {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .agenda-time {
+                text-align: left;
+                width: auto;
+            }
+        }
+
+        @media print {
+            .hero {
+                padding: 40px 0;
+            }
+
+            section {
+                padding: 32px 0;
+            }
+
+            .tier-card:hover {
+                transform: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-badge">March 7, 2026 • Da Nang, Vietnam</div>
+            <h1>Global Builders Meetup</h1>
+            <p class="subtitle">"From Vietnam to the World: Building Global Products as an Indie Founder"</p>
+
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <div class="number">50+</div>
+                    <div class="label">In-Person Attendees</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="number">200+</div>
+                    <div class="label">Online Viewers</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="number">2 hrs</div>
+                    <div class="label">High-Value Content</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="number">2</div>
+                    <div class="label">Expert Speakers</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Event Details -->
+    <section>
+        <div class="container">
+            <div class="event-details">
+                <div class="event-grid">
+                    <div class="event-item">
+                        <div class="event-icon">📅</div>
+                        <div>
+                            <h4>Date</h4>
+                            <p>March 7, 2026</p>
+                        </div>
+                    </div>
+                    <div class="event-item">
+                        <div class="event-icon">🕐</div>
+                        <div>
+                            <h4>Time</h4>
+                            <p>14:00 - 16:00 (2 hours)</p>
+                        </div>
+                    </div>
+                    <div class="event-item">
+                        <div class="event-icon">📍</div>
+                        <div>
+                            <h4>Location</h4>
+                            <p>Solana Superteam, Da Nang <span class="venue-sponsor">Venue Sponsor</span></p>
+                        </div>
+                    </div>
+                    <div class="event-item">
+                        <div class="event-icon">🎥</div>
+                        <div>
+                            <h4>Format</h4>
+                            <p>Hybrid (In-person + Livestream)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Theme Section -->
+    <section class="theme-section">
+        <div class="container">
+            <div class="theme-box">
+                <h3>Why This Meetup?</h3>
+                <p>Da Nang has quietly become one of Southeast Asia's most exciting hubs for indie developers and remote founders. This meetup brings together founders who have successfully built and scaled products for international audiences—all while operating from Vietnam or remotely.</p>
+            </div>
+
+            <h2 class="section-title">Key Questions We'll Answer</h2>
+            <div class="key-questions">
+                <div class="question-card">
+                    <h4>The Distribution Playbook</h4>
+                    <p>How do you get your first 1,000 users when you're not in Silicon Valley?</p>
+                </div>
+                <div class="question-card">
+                    <h4>Business Model Choices</h4>
+                    <p>B2B vs B2C, bootstrapped vs funded—what's the right path for you?</p>
+                </div>
+                <div class="question-card">
+                    <h4>Remote-First Building</h4>
+                    <p>How do you hire, collaborate, and scale from anywhere in the world?</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Speakers -->
+    <section>
+        <div class="container">
+            <h2 class="section-title">Featured Speakers</h2>
+            <p class="section-subtitle">Learn from founders who've done it—building global products from Vietnam</p>
+
+            <div class="speakers-grid">
+                <!-- Panel Speakers -->
+                <div class="speaker-card">
+                    <div class="speaker-badge">Speaker</div>
+                    <div class="speaker-avatar">AN</div>
+                    <div class="speaker-info">
+                        <h3>Duy Anh (Andy) Nguyen</h3>
+                        <div class="role">Founder & CEO, ByteRover</div>
+                        <p class="bio">Building context engineering platform for AI coding agents from Da Nang. Leading a distributed team across Vietnam, targeting the global developer tools market.</p>
+                        <div class="speaker-focus">
+                            <strong>Focus:</strong> B2B go-to-market, selling to developers, distributed teams
+                        </div>
+                    </div>
+                </div>
+
+                <div class="speaker-card">
+                    <div class="speaker-badge">Speaker • YC-backed</div>
+                    <div class="speaker-avatar">MK</div>
+                    <div class="speaker-info">
+                        <h3>Mert Karakus</h3>
+                        <div class="role">CEO, Oda Studio (Y Combinator)</div>
+                        <p class="bio">Founder of YC-backed Oda Studio, an AI-powered interior design tool with users worldwide. Currently based in Da Nang while running a global company.</p>
+                        <div class="speaker-focus">
+                            <strong>Focus:</strong> Consumer AI products, the YC experience, global from Asia
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Agenda -->
+    <section style="background: var(--white);">
+        <div class="container">
+            <h2 class="section-title">Meetup Agenda</h2>
+            <p class="section-subtitle">Two hours of high-value content followed by networking</p>
+
+            <div class="agenda-timeline">
+                <div class="agenda-item">
+                    <div class="agenda-time">
+                        <div class="time">14:00</div>
+                        <div class="duration">15 min</div>
+                    </div>
+                    <div class="agenda-content">
+                        <h4>Welcome & Opening</h4>
+                        <p>Guest check-in, introduction to hosts and sponsors, setting the context for the meetup</p>
+                    </div>
+                </div>
+
+                <div class="agenda-item">
+                    <div class="agenda-time">
+                        <div class="time">14:15</div>
+                        <div class="duration">30 min</div>
+                    </div>
+                    <div class="agenda-content highlight">
+                        <h4>Founder Story: Building ByteRover from Da Nang</h4>
+                        <p>Andy shares his journey building a B2B developer tools company: finding the right problem, selling to global developers, and managing a distributed team across Vietnam.</p>
+                        <span class="speaker-tag">Andy Nguyen</span>
+                    </div>
+                </div>
+
+                <div class="agenda-item">
+                    <div class="agenda-time">
+                        <div class="time">14:45</div>
+                        <div class="duration">15 min</div>
+                    </div>
+                    <div class="agenda-content">
+                        <h4>Q&A + Short Break</h4>
+                        <p>Audience questions, networking break, refreshments</p>
+                    </div>
+                </div>
+
+                <div class="agenda-item">
+                    <div class="agenda-time">
+                        <div class="time">15:00</div>
+                        <div class="duration">30 min</div>
+                    </div>
+                    <div class="agenda-content highlight">
+                        <h4>Panel: "Two Paths to Global"</h4>
+                        <p>Comparing B2B vs B2C, bootstrapped vs YC-funded, and remote-first building. Topics include: first customers, pricing strategy, fundraising decisions, building remote teams, and hard-won lessons.</p>
+                        <span class="speaker-tag">Andy Nguyen</span>
+                        <span class="speaker-tag">Mert Karakus</span>
+                    </div>
+                </div>
+
+                <div class="agenda-item">
+                    <div class="agenda-time">
+                        <div class="time">15:30</div>
+                        <div class="duration">30 min</div>
+                    </div>
+                    <div class="agenda-content">
+                        <h4>Audience Q&A + Closing</h4>
+                        <p>Open Q&A with all speakers, closing remarks, sponsor acknowledgments</p>
+                    </div>
+                </div>
+
+                <div class="agenda-item">
+                    <div class="agenda-time">
+                        <div class="time">16:00+</div>
+                        <div class="duration">Open</div>
+                    </div>
+                    <div class="agenda-content">
+                        <h4>Networking Session</h4>
+                        <p>Open networking with speakers and attendees. Connect, share ideas, and build relationships.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Target Audience -->
+    <section>
+        <div class="container">
+            <h2 class="section-title">Who's Attending?</h2>
+            <p class="section-subtitle">High-intent builders and decision-makers in the tech ecosystem</p>
+
+            <div class="audience-grid">
+                <div class="audience-card">
+                    <div class="icon">👨‍💻</div>
+                    <h4>Indie Developers</h4>
+                    <p>Solo founders building products for global markets</p>
+                </div>
+                <div class="audience-card">
+                    <div class="icon">🌍</div>
+                    <h4>Digital Nomads</h4>
+                    <p>Remote workers considering entrepreneurship</p>
+                </div>
+                <div class="audience-card">
+                    <div class="icon">🚀</div>
+                    <h4>Early-Stage Builders</h4>
+                    <p>Validating ideas before going full-time</p>
+                </div>
+                <div class="audience-card">
+                    <div class="icon">⚙️</div>
+                    <h4>Technical Founders</h4>
+                    <p>Engineers learning business & distribution</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sponsorship Section -->
+    <section class="sponsorship-section">
+        <div class="container">
+            <h2 class="section-title">Become a Sponsor</h2>
+            <p class="section-subtitle">Position your brand in front of Vietnam's indie builder community</p>
+
+            <div class="value-props">
+                <div class="value-prop">
+                    <div class="icon">🎯</div>
+                    <h4>Targeted Audience</h4>
+                    <p>250+ tech-savvy builders who are decision-makers for tools and platforms</p>
+                </div>
+                <div class="value-prop">
+                    <div class="icon">💡</div>
+                    <h4>High-Intent Community</h4>
+                    <p>Attendees actively building products—not just browsing</p>
+                </div>
+                <div class="value-prop">
+                    <div class="icon">🤝</div>
+                    <h4>Authentic Engagement</h4>
+                    <p>Real founders, real stories—genuine brand association</p>
+                </div>
+                <div class="value-prop">
+                    <div class="icon">🌏</div>
+                    <h4>Regional Access</h4>
+                    <p>Connect with Vietnam's emerging tech ecosystem</p>
+                </div>
+            </div>
+
+            <h3 style="font-size: 24px; margin-bottom: 24px; text-align: center;">Sponsorship Tiers</h3>
+
+            <div class="tiers-grid">
+                <div class="tier-card featured">
+                    <h4>Community Partner</h4>
+                    <div class="price">$200 - $500</div>
+                    <ul>
+                        <li>Logo on all marketing materials</li>
+                        <li>Logo on livestream overlay</li>
+                        <li>Social media shoutout</li>
+                        <li>2 reserved seats</li>
+                        <li>Mentioned during opening remarks</li>
+                    </ul>
+                </div>
+                <div class="tier-card">
+                    <h4>In-Kind Sponsor</h4>
+                    <div class="price">Venue / F&B / Services</div>
+                    <ul>
+                        <li>Logo placement on materials</li>
+                        <li>Social media mentions</li>
+                        <li>On-site recognition</li>
+                        <li>Verbal acknowledgment</li>
+                        <li>Reserved seats for your team</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Venue Sponsor Banner -->
+            <div class="venue-banner">
+                <h4>Venue Sponsor</h4>
+                <h3>Solana Superteam Da Nang</h3>
+                <p>Proudly hosting this meetup and supporting the local builder community</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>Let's Build Something Together</h2>
+            <p>Interested in sponsoring? Let's discuss how we can create value for your brand.</p>
+            <a href="mailto:your-email@example.com" class="cta-button">Get in Touch</a>
+            <div class="contact-info">
+                <strong>Minh Hoang</strong> | Event Organizer<br>
+                your-email@example.com | LinkedIn
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>Global Builders Meetup Da Nang — Inspiring the next generation of global founders from Vietnam</p>
+        </div>
+    </footer>
+
+</body>
+</html>
