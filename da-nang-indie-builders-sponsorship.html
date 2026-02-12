@@ -612,17 +612,18 @@
         }
 
         .speaker-avatar {
-            width: 64px;
-            height: 64px;
-            background: linear-gradient(135deg, var(--electric-indigo), var(--fusion-purple));
+            width: 72px;
+            height: 72px;
             border-radius: 14px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-size: 24px;
-            font-weight: 700;
+            overflow: hidden;
             margin-bottom: 20px;
+            border: 2px solid rgba(79, 70, 229, 0.3);
+        }
+
+        .speaker-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
         }
 
         .speaker-info h3 {
@@ -1452,7 +1453,7 @@
             <div class="speakers-grid">
                 <div class="speaker-card">
                     <div class="speaker-badge">Speaker</div>
-                    <div class="speaker-avatar">AN</div>
+                    <div class="speaker-avatar"><img src="andy_pics.png" alt="Andy Nguyen"></div>
                     <div class="speaker-info">
                         <h3>Duy Anh (Andy) Nguyen</h3>
                         <div class="role">Founder & CEO, ByteRover</div>
@@ -1472,7 +1473,7 @@
 
                 <div class="speaker-card">
                     <div class="speaker-badge">Speaker &middot; YC-backed</div>
-                    <div class="speaker-avatar">MK</div>
+                    <div class="speaker-avatar"><img src="mert_pics.png" alt="Mert Karakus"></div>
                     <div class="speaker-info">
                         <h3>Mert Karakus</h3>
                         <div class="role">CEO, Oda Studio (Y Combinator)</div>
